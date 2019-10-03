@@ -42,20 +42,20 @@ goto END
 pause
 ```
 
-nvDXT parameters
+## nvDXT parameters
 You can view the full list of options by running a cmd file (from the folder with nvdxt in it) with this code:
 ```
 nvdxt.exe
 pause
 ```
-Input - output:
+**Input - output**:
 ```
 -file [file name with or without directory] & :: input file to process
 -deep [directory] & :: include all subdirectories
 -outdir [directory] & :: output directory
 ```
 My example code converts all tga files found in the current folder,
-to specify the file name and location, write something like this:
+to specify the **file name and location**, write something like this:
 ```
 -file c:\temp\myfile.tga
 ```
@@ -64,12 +64,12 @@ or
 -file c:\temp\*.tga
 ```
 My example code saves the dds files to the current folder,
-to specify the output folder, write something like this:
+to specify the **output folder**, write something like this:
 ```
 -outdir c:\temp\
 ```
 
-Quality:
+**Quality**:
 ```
 -quick & :: use fast compression method
 -quality_normal & :: normal quality compression
@@ -77,7 +77,7 @@ Quality:
 -quality_highest & :: highest quality compression (this can be very slow)
 ```
 
-Texture formats (default is DXT3):
+**Texture formats** (default is DXT3):
 ```
 -dxt1a & :: 1bit alpha, fewer colors than dxt1c, only for special cases
 -dxt1c & :: use same compression as dxt3/5 but no alpha channel
@@ -85,13 +85,13 @@ Texture formats (default is DXT3):
 -dxt5 & :: compressed alpha channel allows 256 levels, the best format for textures with alpha channel
 ```
 
-Mip maps:
+**Mip maps**:
 ```
 -nomipmap - do not generate mipmaps
 -nmips <integer> - mipmap levels amount
 ```
 
-Mip map filtering options (default is box filter):
+Mip map **filtering** options (default is box filter):
 ```
 -Point
 -Box
@@ -109,12 +109,12 @@ Mip map filtering options (default is box filter):
 -Kaiser
 ```
 
-If you want to only convert files which timestamp has changed (if you only changed a single texture for example), use this option:
+If you want to only convert files which **timestamp** has changed (if you only changed a single texture for example), use this option:
 ```
 -timestamp
 ```
 
-Read a profile created in Photoshop (you can simply create a profile and set no other options but input-output):
+Read a **profile** created in Photoshop (you can simply create a profile and set no other options but input-output):
 ```
 -profile <profile name>
 ```
