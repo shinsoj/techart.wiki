@@ -8,4 +8,4 @@
     * [Optimization](https://www.artstation.com/shinsoj/blog/VoZK/optimization-for-the-artists)
     * [Albedo chart](https://www.artstation.com/shinsoj/blog/Q9j6/albedo-chart)
 * Scripts
-[DDS Converter](https://github.com/shinsoj/tools/wiki/DDS-Converter)
+    * [DDS Converter](https://github.com/shinsoj/tools/wiki/DDS-Converter)
