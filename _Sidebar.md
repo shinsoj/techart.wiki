@@ -1,5 +1,5 @@
 * Houdini
-* Substance Designer
+* [SubstanceDesigner](https://github.com/shinsoj/tools/wiki/Substance-Designer)
     * Intro to functions
 * World Machine
     * [Realworld terrain in World Machine](https://www.artstation.com/shinsoj/blog/XaKq/realworld-terrain-in-world-machine)
