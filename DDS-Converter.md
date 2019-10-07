@@ -12,7 +12,11 @@ It's included in **Nvidia DDS** utilities
 * does batch processing
 * It also can read a profile created from the Photoshop plugin
 
-Here's an example code, it converts TGA found in the current folder into DDS. You need to put this file and nvdxt.exe into your TGA's folder. Simply create a txt file, copy-paste the code into it and change the format to .bat or .cmd, then run it.
+Here's an example code, it converts TGA found in the current folder into DDS. You need to put this file and nvdxt.exe into your TGA's folder.
+
+[Download it here](https://github.com/shinsoj/tools/blob/master/dds_converter.cmd)
+
+Or simply create a txt file, copy-paste the code into it and change the format to .bat or .cmd, then run it.
 
 ``` bat
 @echo Off 
