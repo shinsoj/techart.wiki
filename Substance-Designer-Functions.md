@@ -3,6 +3,7 @@
     * [Scale](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#scale)
     * [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
 * [Crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop)
+    * [Fixed aspect ratio crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#fixed-aspect-ratio-crop)
 
 # Transformation
 It has transform matrix and offset parameters.
@@ -14,7 +15,7 @@ One way to do this is to create input parameter in your graph - _float1_ with _a
 
 Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, and simply connect your input to the _rotation matrix_, set is as the output. That's it.
 
-The other way is to make it straightforward. Create input parameter in your graph - _float1_ with _slider type_ and max value = 360, min -360.
+The other way is to make it straightforward. Create input parameter in your graph _float1_ with _slider type_ and max value = 360, min -360.
 
 ```
 Rotation matrix (clockwise):
@@ -84,7 +85,7 @@ Offset from the left edge = -0,5 + ((A + B) / C)
 * C = atlas size in px
 * 0,5 means the center of the texture will be on the edge of the atlas
 ```
-for example, we have a texture width = 256, the atlas width we put it onto = 1024px,  the offset we need it to have from the left edge is 16px, so the Offset value in the Crop node would be = -0.3593.
+for example, we have a texture `width = 256`, the atlas `width = 1024px`,  the offset we need it to have from the left edge is `16px`, so the in the Crop node we have `Offset = -0.3593`.
 
 The same thing is with the Height.
 
@@ -107,4 +108,4 @@ Simply subtract one float2 from another. Zeros (one or both) may be replaced wit
 ```
 (y 0) - (x x)
 ```
-For example we have 1024x1024 image, we crop the area 256x512, the output will have the Output size value = Parent size x (-2 -1). 
+For example we have 1024x1024 image, we crop the area with ratio 2x1 and `multiplier = 1.46`, the output will have the `Output size value = Input size x (-2 -1) = 256x512. `
