@@ -46,11 +46,15 @@ and in Y:
 
 ### Crop & Offset
 
-When building an atlas for example, you may need to offset the parts by proper value
+When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
 ```
-0,5 - ((A + B) / C)
-A = texture size in px
-B = offset size in px
-C = atlas size in px
-where 0,5 means the center of the texture will be on the edge of the atlas
+Offset from the right edge = 0,5 - ((A + B) / C)
+Offset from the left edge = -0,5 + ((A + B) / C)
+* A = texture size in px divided by 2
+* B = offset size in px
+* C = atlas size in px
+* 0,5 means the center of the texture will be on the edge of the atlas
 ```
+for example, we have a texture width = 256, the atlas width we put it onto = 1024px,  the offset we need it to have from the left edge is 16px, so the Offset value in the Crop node would be = -0.3593.
+
+The same thing is with the Height.
