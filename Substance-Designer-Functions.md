@@ -8,11 +8,17 @@ One way to do this is to create input parameter in your graph - _float1_ with _a
 Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, and simply connect your input to the _rotation matrix_, set is as the output. That's it.
 
 The other way is to make it straightforward. Create input parameter in your graph - _float1_ with _slider type_.
-'''
+
+```
 Rotation matrix:
 |cos  sin|
 |-sin cos|
-'''
+```
+
+Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, create cosine and sine nodes, cpnnect cos to the vector/vector float2 node's first input, and connect sine to the second, this sets first row of the matrix, then connect vector float2 output to the first input of the vector float3 node and sine multiplied by -1 to the second input. Then connect the result and cosine to the vector float4:
+
+_image with the matrix setup here_
+
 > In SD 2018 the Normal Transform couldn't rotate normals properly, but in 2019 it has the option "Normals Affected by Scale and Skew", so you can do the same with exposing normal rotation.
 
 _a gif with normal rotation here_
