@@ -36,7 +36,9 @@ but can be set as a single one as well, for the uniform scaling.
 ```
 it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes: _(the example setup image here)_
 
-The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you would expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
+The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you may expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
+
+Values below zero **flip** the input image and start scaling it the same way.
 
 ### Shearing (Skew)
 ```
