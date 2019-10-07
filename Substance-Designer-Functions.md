@@ -33,9 +33,9 @@ Scale matrix:
 | 0 Y |
 where X and Y are separate sliders, but can be set as a single one as well, for the uniform scaling.
 ```
-The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you would expect.
+it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes: _(the example setup image here)_
 
-it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes:
+The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you would expect.
 
 ### Shearing (Skew)
 ```
