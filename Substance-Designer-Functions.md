@@ -27,8 +27,9 @@ _a gif with normal rotation here_
 
 ### Scale
 create a Scale param
-
-matrix for scale looks like this:
-| 1 0 |
-| 0 1 |
-it means that we have to pull our Scale param into 1st input of the vector_to_float2 and second input of vector_to_float_4 nodes:
+```
+matrix for scale:
+| X 0 |
+| 0 Y |
+```
+it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes:
