@@ -28,11 +28,11 @@ Rotation matrix (clockwise):
 | sinθ  cosθ |
 ```
 
-Create empty function in transformation matrix, add Get Float node, set it to the Rotation param and connect it to the _Deg to rad node_.
+Create empty function in transformation matrix, add `Get Float` node, set it to the `Rotation` param and connect it to the `Deg_to_rad` node.
 
-Create cosine and sine nodes and plug Deg-to-rad node into them, connect cos to the vector float2 node's first input, and sin multiplied by -1 to the second, this sets the first row of the matrix.
+Create cosine and sine nodes and plug `Deg_to_rad` node into them, connect `cos` to the `vector float2` node's first input, and `sin` multiplied by `-1` to the second, this sets the first row of the matrix.
 
-Same way, connect cos to the first input of the vector float2 node and sin to the second. Then connect the results to the vector float4:
+Same way, connect cos to the first input of the `vector float2` node and sin to the second. Then connect the results to the `vector float4`:
 
 SD pattern looks like this:
 ```
@@ -65,7 +65,7 @@ Scale matrix:
 where X and Y are separate sliders
 but can be set as a single one as well, for the uniform scaling.
 ```
-it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes: _(the example setup image here)_
+it means that we have to pull our `Scale` param into 1st input of the `vector to float2` and second input of `vector to float 4` nodes: _(the example setup image here)_
 
 The confusing thing here is that the transformation is done to the _transformation manipulator itself_, not to the input image, which means that the input will be _scaled down_ on the output, instead of scaling up as you may expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
 
@@ -83,11 +83,22 @@ Skew matrix:
 
 # Crop
 
-These setups are also performed with transform matrix in the Crop node.
+## Transform matrix
 
 ### Fixed aspect ratio crop
 
+```
+Scale matrix:
+| x 0 |
+| 0 y |
+```
 
+For example we have 1024x1024 image. We need to crop 2x1 piece of it, `float4 = (2 0 0 1)`. And we set some custom value `s` as the multiplier for the area scale:
+```
+| 2s 0  |
+| 0  1s |
+```
+This way we have a slider, which scales the area up and down with fixed aspect ratio 2x1.
 
 ### Image size dependency on the crop area size
 
