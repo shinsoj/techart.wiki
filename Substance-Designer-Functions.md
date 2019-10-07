@@ -5,7 +5,7 @@
         * [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
 
 * [Crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop)
-    * Transform matrix
+    * [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transform-matrix-1)
         * [Fixed aspect ratio](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#fixed-aspect-ratio-crop)
         * [Image size](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#image-size-dependency-on-the-crop-area-size)
     * [Offset](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#offset)
