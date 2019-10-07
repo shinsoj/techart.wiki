@@ -11,8 +11,8 @@ The other way is to make it straightforward. Create input parameter in your grap
 
 ```
 Rotation matrix:
-|cos  sin|
-|-sin cos|
+| cosθ  sinθ |
+| -sinθ cosθ |
 ```
 
 > Keep in mind that the matrix rotates in the counterclockwise direction, it's considered as the positive. You should inverse the angle input if you want it to rotate clockwise.
@@ -29,13 +29,14 @@ _a gif with normal rotation here_
 Now you know how to set the matrix, so to perform the other transform you simply duplicate your setup and replace the input nodes by the pattern:
 ```
 Scale matrix:
-| X 0 |
-| 0 Y |
-where X and Y are separate sliders, but can be set as a single one as well, for the uniform scaling.
+| x 0 |
+| 0 y |
+where X and Y are separate sliders
+but can be set as a single one as well, for the uniform scaling.
 ```
 it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes: _(the example setup image here)_
 
-The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you would expect.
+The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you would expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
 
 ### Shearing (Skew)
 ```
