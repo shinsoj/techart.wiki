@@ -16,11 +16,9 @@ It has transform matrix and offset parameters.
 ## Transform matrix
 
 ### Rotation
-One way to do this is to create input parameter in your graph - _float1_ with _angle type_.
+Easy way to do this: create input parameter in your graph - `float1` with `angle` type. Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, and simply connect your input to the _rotation matrix_, set it as the output. That's it.
 
-Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, and simply connect your input to the _rotation matrix_, set is as the output. That's it.
-
-The other way is to make it straightforward. Create input parameter in your graph _float1_ with _slider type_ and max value = 360, min -360.
+Now let's do it from scratch. Create input parameter in your graph `float1` with `slider type` and `max value = 360`, `min -360`.
 
 ```
 Rotation matrix (clockwise):
