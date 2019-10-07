@@ -21,8 +21,28 @@ Rotation matrix (clockwise):
 | sinθ  cosθ |
 ```
 
-Create empty function in transformation matrix, add Get Float node, set it to the Rotation param and connect it to the _Deg to rad node_, create cosine and sine nodes, connect cos to the vector/vector float2 node's first input, and connect sine multiplied by -1 to the second, this sets first row of the matrix, then connect vector float2 output to the first input of the vector float3 node and sine to the second input. Then connect the result and cosine to the vector float4:
+Create empty function in transformation matrix, add Get Float node, set it to the Rotation param and connect it to the _Deg to rad node_.
 
+Create cosine and sine nodes, connect cos to the vector float2 node's first input, and sin multiplied by -1 to the second, this sets the first row of the matrix.
+
+Same way, connect cos to the first input of the vector float2 node and sin to the second. Then connect the results to the vector float4:
+
+SD pattern looks like this:
+```
+ cos - | vector |
+-sin - | float2 | - | vector |
+                    | float4 |
+ sin - | vector | - |        |
+ cos - | float2 |
+```
+or
+```
+ cos - | vector |
+-sin - | float2 | - | vector |
+ sin -------------- | float3 | - | vector |
+ cos --------------------------- | float4 |
+
+```
 _image with the matrix setup here_
 
 > In SD 2018 the Normal Transform couldn't rotate normals properly, but in 2019 it has the option "Normals Affected by Scale and Skew", so you can do the same with exposing normal rotation.
