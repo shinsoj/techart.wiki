@@ -1,3 +1,9 @@
+* [Transformation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transformation)
+    * [Rotation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#rotation)
+    * [Scale](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#scale)
+    * [Shearing (Skew)](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
+* [Crop & Offset](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop--offset)
+
 ## Transformation
 It's done with transform matrix in Transformation Node.
 
@@ -50,7 +56,7 @@ and in Y:
 | 0 1 |
 ```
 
-### Crop & Offset
+## Crop & Offset
 
 When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
 ```
