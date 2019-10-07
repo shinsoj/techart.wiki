@@ -3,17 +3,19 @@ It's done with transform matrix in Transformation Node.
 
 
 ### Rotation
-One way to do this is to create input parameter in your graph - _float1_ with _angle type_
+One way to do this is to create input parameter in your graph - _float1_ with _angle type_.
 
 Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, and simply connect your input to the _rotation matrix_, set is as the output. That's it.
 
-The other way is to make it straightforward. Create input parameter in your graph - _float1_ with _slider type_.
+The other way is to make it straightforward. Create input parameter in your graph - _float1_ with either _angle type_ or _slider type_.
 
 ```
 Rotation matrix:
 |cos  sin|
 |-sin cos|
 ```
+
+> Keep in mind that the matrix rotates in the counterclockwise direction, it's considered as the positive. You should inverse the angle input if you want it to rotate clockwise.
 
 Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, create cosine and sine nodes, cpnnect cos to the vector/vector float2 node's first input, and connect sine to the second, this sets first row of the matrix, then connect vector float2 output to the first input of the vector float3 node and sine multiplied by -1 to the second input. Then connect the result and cosine to the vector float4:
 
