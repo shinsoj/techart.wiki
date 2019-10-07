@@ -34,7 +34,7 @@ matrix for scale:
 ```
 it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes:
 
-## Shearing (Skew)
+### Shearing (Skew)
 ```
 Skew matrix in X
 | 1 0 |
@@ -42,4 +42,15 @@ Skew matrix in X
 and in Y:
 | 1 s |
 | 0 1 |
+```
+
+### Crop & Offset
+
+When building an atlas for example, you may need to offset the parts by proper value
+```
+0,5 - ((A + B) / C)
+A = texture size in px
+B = offset size in px
+C = atlas size in px
+where 0,5 means the center of the texture will be on the edge of the atlas
 ```
