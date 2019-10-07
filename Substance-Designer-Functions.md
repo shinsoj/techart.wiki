@@ -3,10 +3,12 @@
         * [Rotation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#rotation)
         * [Scale](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#scale)
         * [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
-    * [Offset](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#offset)
+
 * [Crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop)
-    * [Fixed aspect ratio crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#fixed-aspect-ratio-crop)
-    * [Image size](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#image-size-dependency-on-the-crop-area-size)
+    * Transform matrix
+        * [Fixed aspect ratio](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#fixed-aspect-ratio-crop)
+        * [Image size](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#image-size-dependency-on-the-crop-area-size)
+    * [Offset](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#offset)
 
 # Transformation
 It has transform matrix and offset parameters.
@@ -78,25 +80,13 @@ Skew matrix:
 | x 1 |
 ```
 
-## Offset
-When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
-```
-Offset from the right edge = 0,5 - ((A + B) / C)
-Offset from the left edge = -0,5 + ((A + B) / C)
-* A = texture size in px divided by 2
-* B = offset size in px
-* C = atlas size in px
-* 0,5 means the center of the texture will be on the edge of the atlas
-```
-for example, we have a texture `width = 256`, the atlas `width = 1024px`,  the offset we need it to have from the left edge is `16px`, so the in the Crop node we have `Offset = -0.3593`.
-
-The same thing is with the Height.
-
-
 
 # Crop
 
+These setups are also performed with transform matrix in the Crop node.
+
 ### Fixed aspect ratio crop
+
 
 
 ### Image size dependency on the crop area size
@@ -112,3 +102,17 @@ Simply subtract one float2 from another. Zeros (one or both) may be replaced wit
 (y 0) - (x x)
 ```
 For example we have 1024x1024 image, we crop the area with ratio 2x1 and `multiplier = 1.46`, the output will have the `Output size value = Input size x (-2 -1) = 256x512. `
+
+## Offset
+When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
+```
+Offset from the right edge = 0,5 - ((A + B) / C)
+Offset from the left edge = -0,5 + ((A + B) / C)
+* A = texture size in px divided by 2
+* B = offset size in px
+* C = atlas size in px
+* 0,5 means the center of the texture will be on the edge of the atlas
+```
+for example, we have a texture `width = 256`, the atlas `width = 1024px`,  the offset we need it to have from the left edge is `16px`, so the in the Crop node we have `Offset = -0.3593`.
+
+The same thing is with the Height.
