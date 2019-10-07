@@ -100,6 +100,8 @@ For example we have 1024x1024 image. We need to crop 2x1 piece of it, `float4 = 
 ```
 This way we have a slider, which scales the area up and down with fixed aspect ratio 2x1.
 
+Don't forget to set the Output size to the same ratio (Input size = -1 for width)
+
 ### Image size dependency on the crop area size
 
 To prevent the scaling up thing, and have more logical scaled down cropped image on the output we need to connect our Crop node's Output size parameter to the cropped area's multiplier we did set up in the above section. Consider the Output size parameter be relative to Input.
@@ -108,11 +110,11 @@ To prevent the scaling up thing, and have more logical scaled down cropped image
 x = int(ceil(s)) - 1 
 s = some multiplier of the crop scale
 ```
-Simply subtract one float2 from another. Zeros (one or both) may be replaced with extra value y = multiplier for the output size value (Parent x Y), like:
+Simply subtract one float2 from another. Zeros (one or both) may be replaced with extra value y = multiplier for the output size value (Input x Y), like:
 ```
 (y 0) - (x x)
 ```
-For example we have 1024x1024 image, we crop the area with ratio 2x1 and `multiplier = 1.46`, the output will have the `Output size value = Input size x (-2 -1) = 256x512. `
+For example we have 1024x1024 image, we crop the area with ratio 2x1 and `multiplier = 1.46`, the output will have the Output size `Width = Input size -2` and `Height = -1` which is 256x512. `
 
 ## Offset
 When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
