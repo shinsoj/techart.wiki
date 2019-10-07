@@ -4,16 +4,17 @@
     * [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
 * [Crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop)
 
-## Transformation
-It's done with transform matrix in Transformation Node.
+# Transformation
+It has transform matrix and offset parameters.
 
+## Transform matrix
 
 ### Rotation
 One way to do this is to create input parameter in your graph - _float1_ with _angle type_.
 
 Create empty function in transformation matrix, add Get Float node, set it to the Rotation param, and simply connect your input to the _rotation matrix_, set is as the output. That's it.
 
-The other way is to make it straightforward. Create input parameter in your graph - _float1_ with _slider type_.
+The other way is to make it straightforward. Create input parameter in your graph - _float1_ with _slider type_ and max value = 360, min -360.
 
 ```
 Rotation matrix (clockwise):
@@ -23,7 +24,7 @@ Rotation matrix (clockwise):
 
 Create empty function in transformation matrix, add Get Float node, set it to the Rotation param and connect it to the _Deg to rad node_.
 
-Create cosine and sine nodes, connect cos to the vector float2 node's first input, and sin multiplied by -1 to the second, this sets the first row of the matrix.
+Create cosine and sine nodes and plug Deg-to-rad node into them, connect cos to the vector float2 node's first input, and sin multiplied by -1 to the second, this sets the first row of the matrix.
 
 Same way, connect cos to the first input of the vector float2 node and sin to the second. Then connect the results to the vector float4:
 
@@ -60,9 +61,11 @@ but can be set as a single one as well, for the uniform scaling.
 ```
 it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes: _(the example setup image here)_
 
-The confusing thing here is that the transformation is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you may expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
+The confusing thing here is that the transformation is done to the _transformation manipulator itself_, not to the input image, which means that the input will be _scaled down_ on the output, instead of scaling up as you may expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
 
-Values below zero **flip** the input image and start scaling it the same way.
+But the **Crop** node does the opposite with the same setup as we did above, the input image _scales up_. We will explain this below
+
+Values below zero _flip_ the input image and start scaling it the same way.
 
 ### Shearing (Skew)
 ```
@@ -71,11 +74,7 @@ Skew matrix:
 | x 1 |
 ```
 
-## Crop
-
-### Fixed aspect ratio crop
-
-### Offset
+## Offset
 When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
 ```
 Offset from the right edge = 0,5 - ((A + B) / C)
@@ -89,3 +88,23 @@ for example, we have a texture width = 256, the atlas width we put it onto = 102
 
 The same thing is with the Height.
 
+
+
+# Crop
+
+### Fixed aspect ratio crop
+
+
+### Image size dependency on the crop area size
+
+To prevent the scaling up thing, and have more logical scaled down cropped image on the output we need to connect our Crop node's Output size parameter to the cropped area's multiplier we did set up in the above section. Consider the Output size parameter be relative to Input.
+```
+(0 0) - (x x)
+x = int(ceil(s)) - 1 
+s = some multiplier of the crop scale
+```
+Simply subtract one float2 from another. Zeros (one or both) may be replaced with extra value y = multiplier for the output size value (Parent x Y), like:
+```
+(y 0) - (x x)
+```
+For example we have 1024x1024 image, we crop the area 256x512, the output will have the Output size value = Parent size x (-2 -1). 
