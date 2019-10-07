@@ -33,3 +33,13 @@ matrix for scale:
 | 0 Y |
 ```
 it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes:
+
+## Shearing (Skew)
+```
+Skew matrix in X
+| 1 0 |
+| s 1 |
+and in Y:
+| 1 s |
+| 0 1 |
+```
