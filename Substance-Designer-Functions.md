@@ -114,7 +114,7 @@ Simply subtract one float2 from another. Zeros (one or both) may be replaced wit
 ```
 (y 0) - (x x)
 ```
-For example we have 1024x1024 image, we crop the area with ratio 2x1 and `multiplier = 1.46`, the output will have the Output size `Width = Input size -2` and `Height = -1` which is 256x512. `
+For example we have 1024x1024 image, we crop the area with ratio 2x1 and `multiplier = 1.46`, the output will have the Output size `Width = -2` and `Height = -1` relative to Input, which gives 256x512.
 
 ## Offset
 When building an atlas for example, you may need to offset the parts by proper value in pixels, while SD gives you the 0-1 slider.
