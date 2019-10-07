@@ -1,5 +1,5 @@
 * [Transformation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transformation)
-    * [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transformation-matrix)
+    * [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transform-matrix)
         * [Rotation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#rotation)
         * [Scale](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#scale)
         * [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
