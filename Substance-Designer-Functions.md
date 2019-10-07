@@ -26,11 +26,14 @@ _image with the matrix setup here_
 _a gif with normal rotation here_
 
 ### Scale
-create a Scale param
+Now you know how to set the matrix, so to perform the other transform you simply duplicate your setup and replace the input nodes by the pattern:
 ```
-matrix for scale:
+Scale matrix:
 | X 0 |
 | 0 Y |
+where X and Y are separate sliders, but can be set as a single one as well, for the uniform scaling.
+
+The confusing thing here is that scaling is done to the _transformation manipulator itself_, not to the input image, which means that the input will be scaled down on the output, instead of scaling up as you would expect.
 ```
 it means that we have to pull our Scale param into 1st input of the vector to float2 and second input of vector to float 4 nodes:
 
