@@ -32,7 +32,7 @@ Create empty function in transformation matrix, add `Get Float` node, set it to 
 
 Create cosine and sine nodes and plug `Deg_to_rad` node into them, connect `cos` to the `vector float2` node's first input, and `sin` multiplied by `-1` to the second, this sets the first row of the matrix.
 
-Same way, connect cos to the first input of the `vector float2` node and sin to the second. Then connect the results to the `vector float4`:
+Same way, connect `cos` to the first input of the `vector float2` node and `sin` to the second. Then connect the results to the `vector float4`:
 
 SD pattern looks like this:
 ```
@@ -57,15 +57,13 @@ _image with the matrix setup here_
 _a gif with normal rotation here_
 
 ### Scale
-Now you know how to set the matrix, so to perform the other transform you simply duplicate your setup and replace the input nodes by the pattern:
+Now you know how to set the matrix, so to perform the other transforms you simply duplicate your setup and replace the input nodes by the pattern:
 ```
 Scale matrix:
 | x 0 |
 | 0 y |
-where X and Y are separate sliders
-but can be set as a single one as well, for the uniform scaling.
+where x and y are `float1` sliders
 ```
-it means that we have to pull our `Scale` param into 1st input of the `vector to float2` and second input of `vector to float 4` nodes: _(the example setup image here)_
 
 The confusing thing here is that the transformation is done to the _transformation manipulator itself_, not to the input image, which means that the input will be _scaled down_ on the output, instead of scaling up as you may expect. The 0,5 scale means the image scales up twice the size, the value set to 2 scales it down twice the size.
 
