@@ -143,7 +143,78 @@ Even if using different meshes and producing multiple draw calls, **you can impr
 Nice [presentation](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf) from NVidia on batching.
 
 > GPU Idle? Add Triangles For Free! 
+
 > GPU Idle? Complicate Pixel Shaders For Free!
+
+# VRAM
+
+VRAM is much simpler than system RAM because it only holds four kinds of data `[10]`:
+
+* Shader Programs: Little programs that run on the video card to calculate vertex positions and pixel colors.
+* Vertex Buffers: Arrays of floating point data that vertex shaders use as input.
+* Index Buffers: Arrays of unsigned integers that specify how vertex buffers are linked together to form the triangles that make up the 3D scene. 
+* Textures: Bitmap image data that fragment shaders use as input.
+
+## How do we influence this
+
+The thing that impacts the bandwidth is textures. Optimize them to increase the speed and lower GPU memory usage [2]:
+
+* texture compression
+* scale down textures
+* [mipmaping](https://en.wikipedia.org/wiki/Mipmap)
+* [texture atlases](https://en.wikipedia.org/wiki/Texture_atlas)
+* [channel packing](http://wiki.polycount.com/wiki/ChannelPacking)
+
+### Texture compression
+Popular compressed formats like PNG and JPG cannot be decoded directly by the GPU. Before images are loaded into memory they must first be converted to a format that can be quickly accessed by the GPU. This involves creating mip-maps and either compressing the image so it takes up less video memory or leaving it uncompressed. `[11]`
+
+A better option is to use hardware accelerated formats designed for the GPU. This means that they do not need to be decompressed before being copied and results in decreased loading times for the player and may even lead to increased performance due to hardware optimizations. `[12]`
+
+The formats designed for the GPU:
+
+* [S3TC](https://en.wikipedia.org/wiki/S3_Texture_Compression) (DXT) - the oldest and most common format
+* [ETC](https://en.wikipedia.org/wiki/Ericsson_Texture_Compression) - this one is for android and not supported by iOS
+* [PVRTC](https://en.wikipedia.org/wiki/PVRTC) - for iOS, but can also be used on android and PC
+* [ASTC](https://en.wikipedia.org/wiki/Adaptive_Scalable_Texture_Compression) - similar to DXT, but you can choose the size of blocks like 4 x 4 or 12 x 12. It ranges from 8 bpp to less than 1 bpp. 
+
+### Texture size and bpp
+
+If you're using common formats that are not designed for direct GPU access, they are **decompressed to their full size in memory** for rendering, which means your few-kb 8bit PNG file of size 2048x2048 will take up 4mb in memory.
+
+> Playing with your image formats only affects the download size - it does not affect memory use. 
+
+So what size a pixel actually is? It measures in  [bits per pixel](https://en.wikipedia.org/wiki/Color_depth) (bpp) and depends on how much color we store:
+
+`1 bit per pixel = 2 colors  // either white or black`
+
+As we have 2 values in 1 bit, then to calculate the rest we have - `2 in the power of bpp`
+
+```
+2 bpp = 2^2 = 4 colors
+4 bpp = 16 colors
+8 bpp = 256 colors
+16 bpp = 65,536 colors
+24 bpp = 16,777,216 colors  // true color
+```
+
+**RGB 24bit** gives us 8 bits per channel (R8G8B8), but there's no alpha, by adding it, we get **RGBA 32bit** (R8G8B8A8). 
+
+**RGB 16bit** is actually 5bits per channel (R5G6B5) with one extra bit in the green channel, where it matters most, because human eyes are better in seeing in green spectrum. **RGBA 16bit** has 4bits per channel (R4G4B4A4).
+
+Calculating the actual texture storage size is simple: `width * height * bpp`
+
+For example, we have 1k texture with 16 bits per pixel:
+```
+1024 * 1024 * 16 = 16777216 bits,
+16777216 / 8 = 2097152 bytes (converted bits to bytes),
+2097152 / 1024 = 2048 kb (converted bytes to kilobytes),
+2048 / 1024 = 2 Mb (converted kilobytes to megabytes).
+```
+
+### MIP Maps
+MIP Maps are used for LOD. When rendering textures on models far from the camera, MIP Maps improve performance by using pre-scaled-down versions of textures. They are intended to increase rendering speed and reduce aliasing artifacts, improving image quality. 
+
+
 
 # Memory
 System RAM is expected to hold everything. The only thing system RAM can’t do is serve as the memory for the GPU. That means the data is uploaded from system RAM to VRAM, so your graphics data will temporarily be in both places. It’s done for an optimization. The GPU access VRAM way faster than system RAM because the VRAM is on the GPU itself and the system RAM is all the way across a system bus (e.g. PCI-E). [`[1]`](https://jacksondunstan.com/articles/2068)
