@@ -29,7 +29,7 @@ Create empty function in transformation matrix, add `Get Float` node, set it to 
 
 Create cosine and sine nodes and plug `Deg_to_rad` node into them, connect `cos` to the `vector float2` node's first input, and `sin` multiplied by `-1` to the second, this sets the first row of the matrix.
 
-Same way, connect `cos` to the first input of the `vector float2` node and `sin` to the second. Then connect the results to the `vector float4`:
+Same way, connect `sin` to the first input of the `vector float2` node and `cos` to the second. Then connect the results to the `vector float4`:
 
 SD pattern looks like this:
 ```
