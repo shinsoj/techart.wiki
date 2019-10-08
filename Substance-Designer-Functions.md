@@ -1,14 +1,13 @@
-* [Transformation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transformation)
-    * [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transform-matrix)
-        * [Rotation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#rotation)
-        * [Scale](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#scale)
-        * [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
-
-* [Crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop)
-    * [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transform-matrix-1)
-        * [Fixed aspect ratio](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#fixed-aspect-ratio-crop)
-        * [Image size](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#image-size-dependency-on-the-crop-area-size)
-    * [Offset](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#offset)
+1. [Transformation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transformation)
+    - [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transform-matrix)
+        - [Rotation](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#rotation)
+        - [Scale](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#scale)
+        - [Shearing](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#shearing-skew)
+2. [Crop](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#crop)
+    - [Transform matrix](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#transform-matrix-1)
+        - [Fixed aspect ratio](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#fixed-aspect-ratio-crop)
+        - [Image size](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#image-size-dependency-on-the-crop-area-size)
+    - [Offset](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions#offset)
 
 # Transformation
 It has transform matrix and offset parameters.
