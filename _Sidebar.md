@@ -4,9 +4,10 @@
     * Pixel Processor
 * World Machine
     * [Realworld terrain in World Machine](https://www.artstation.com/shinsoj/blog/XaKq/realworld-terrain-in-world-machine) (Artstation)
+* Geology and geography
     * [Georeferencing the raster maps in Global Mapper](https://www.artstation.com/shinsoj/blog/OMjl/georeferencing-the-raster-maps-in-global-mapper) (Artstation)
 * Technical Information
-    * [Optimization](https://github.com/shinsoj/tools/wiki/Optimization) and on [Artstation](https://www.artstation.com/shinsoj/blog/VoZK/optimization-for-the-artists)
+    * [Optimization](https://github.com/shinsoj/tools/wiki/Optimization) (and on [Artstation])(https://www.artstation.com/shinsoj/blog/VoZK/optimization-for-the-artists)
     * [Albedo chart](https://www.artstation.com/shinsoj/blog/Q9j6/albedo-chart) (Artstation)
 * Scripts
     * [DDS Converter](https://github.com/shinsoj/tools/wiki/DDS-Converter)
