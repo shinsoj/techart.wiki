@@ -97,6 +97,54 @@ Lights can optionally cast shadows. This gives them greater realism but has a **
 
 Soft shadows have a greater rendering overhead than hard shadows but **this only affects the GPU and does not cause much extra CPU work**. `[6]`
 
+# DIP
+CPU is often limited by the number of batches that need to be rendered. `[5]`
+
+> Dip - DrawIndexedPrimitives. DrawElements in OpenGL
+
+Draw call commands are given by CPU to GPU, to render a mesh. The command only points to a mesh which shall be rendered and doesn’t contain any material information. After the command is given, the GPU takes the render state values (material, textures, shaders etc…) and all the vertex data to convert this information into pixels on your screen. `[13]`
+
+> Every mesh with a different material will require a separate Draw Call. `[13]`
+
+Reducing Draw Calls will reduce overhead for the GPU and clearing up CPU usage for other processing.
+
+> If your frame rate is fine, there is no need to worry about Draw Calls.
+
+If you're not bound on Draw Calls, it's better not to reduce them as that affects culling, making it less precise.
+
+## How do we influence this
+
+The main reason to make fewer draw calls is that GPUs can transform and render triangles much faster than you can submit them. If you submit few triangles with each call, the CPU won't be able to feed the GPU fast enough and the GPU will be mostly idle. [15 - actually is also quoted from forum discussion] But also, if the mesh exceeds the vertex limit for a single batch, then it will be split into more than one batch, and cause more draw calls.
+
+Try to keep the number of UV mapping seams and hard edges (doubled-up vertices) as low as possible.
+
+Note that the actual number of vertices that graphics hardware has to process is usually not the same as the number reported by a 3D application. Modeling applications usually display the number of distinct corner points that make up a model (known as the geometric vertex count). For a graphics card, however, some geometric vertices need to be split into two or more logical vertices for rendering purposes. A vertex must be split if it has multiple normals, UV coordinates or vertex colors. `[8]`
+
+> Do not make too many too trivial shapes. `[2]`
+
+Do not make millions of shapes with only a few vertices. Merge your shapes to have thousands of triangles in a single shape. 
+
+BUT:
+
+> Do not make too few shapes. `[2]`
+
+This one is explained above in the culling section.
+
+Each shape is passed as a whole, and shapes may be culled. By using only a few very large shapes, you make this **culling worthless**. (In most cases you would not want to combine all the telephone poles into a single model, because then the renderer couldn't cull the unseen meshes, so ALL the triangles would have to be loaded.) `[2]`
+
+> Draw calls often have a more significant impact on performance than polycount.
+
+Which means if you need some extra polys to make a model smoother - go for it.
+
+Even if using different meshes and producing multiple draw calls, **you can improve performance by avoiding multiple materials, and grouping multiple textures on a single atlas** to avoid switching texture maps (which causes Render State changes with extra Draw Calls).
+
+> Note that combining two objects which don’t share a material does not give you any performance increase at all.
+
+Nice [presentation](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf) from NVidia on batching.
+
+> GPU Idle? Add Triangles For Free! 
+> GPU Idle? Complicate Pixel Shaders For Free!
+
 # Memory
 System RAM is expected to hold everything. The only thing system RAM can’t do is serve as the memory for the GPU. That means the data is uploaded from system RAM to VRAM, so your graphics data will temporarily be in both places. It’s done for an optimization. The GPU access VRAM way faster than system RAM because the VRAM is on the GPU itself and the system RAM is all the way across a system bus (e.g. PCI-E). [`[1]`](https://jacksondunstan.com/articles/2068)
 
