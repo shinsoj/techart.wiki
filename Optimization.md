@@ -148,7 +148,7 @@ Nice [presentation](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf) fro
 
 # VRAM
 
-VRAM is much simpler than system RAM because it only holds four kinds of data `[10]`:
+VRAM is much simpler than system RAM because it only holds four kinds of data [`[10]`](https://jacksondunstan.com/articles/2068):
 
 * Shader Programs: Little programs that run on the video card to calculate vertex positions and pixel colors.
 * Vertex Buffers: Arrays of floating point data that vertex shaders use as input.
@@ -217,7 +217,7 @@ MIP Maps are used for LOD. When rendering textures on models far from the camera
 
 
 # Memory
-System RAM is expected to hold everything. The only thing system RAM can’t do is serve as the memory for the GPU. That means the data is uploaded from system RAM to VRAM, so your graphics data will temporarily be in both places. It’s done for an optimization. The GPU access VRAM way faster than system RAM because the VRAM is on the GPU itself and the system RAM is all the way across a system bus (e.g. PCI-E). [`[1]`](https://jacksondunstan.com/articles/2068)
+System RAM is expected to hold everything. The only thing system RAM can’t do is serve as the memory for the GPU. That means the data is uploaded from system RAM to VRAM, so your graphics data will temporarily be in both places. It’s done for an optimization. The GPU access VRAM way faster than system RAM because the VRAM is on the GPU itself and the system RAM is all the way across a system bus (e.g. PCI-E). [`[10]`](https://jacksondunstan.com/articles/2068)
 
 
 
@@ -235,4 +235,38 @@ If you have too precise collisions it can eat a lot of memory, collision that wa
 
 # Links
 
-[1] [System RAM and VRAM Explained](https://jacksondunstan.com/articles/2068)
+[1] [FPS vs msec/frame](http://renderingpipeline.com/2013/02/fps-vs-msecframe/)
+
+[2] [Optimization and profiling](https://castle-engine.io/manual_optimization.php)
+
+[3] [GPU Performance for Game Artists](https://www.gamasutra.com/blogs/KeithOConor/20170705/301035/GPU_Performance_for_Game_Artists.php)
+
+[4] [How bad are small triangles on GPU and why?](https://www.g-truc.net/post-0662.html)
+
+[5] [Optimizing graphics performance](https://docs.unity3d.com/Manual/OptimizingGraphicsPerformance.html)
+
+[6] [Light troubleshooting and performance](https://docs.unity3d.com/Manual/LightPerformance.html)
+
+[7] [Batch, Batch, Batch](https://www.nvidia.com/docs/IO/8228/BatchBatchBatch.pdf)
+
+[8] [Beautiful, Yet Friendly Part 2: Maximizing Efficiency](http://www.ericchadwick.com/examples/provost/byf2.html)
+
+[9] [Optimizing the rendering of a particle system](http://realtimecollisiondetection.net/blog/?p=91)
+
+[10] [System RAM and VRAM Explained](https://jacksondunstan.com/articles/2068)
+
+[11] [Texture Compression](http://docs.garagegames.com/torque-3d/official/content/documentation/Artist%20Guide/Formats/TextureCompression.html)
+
+[12] [A Simple How To Guide For Graphics Optimization In Unity](http://www.theappguruz.com/blog/graphics-optimization-in-unity)
+
+[13] [How To Make Your Games Run Superfast By Using Draw Call Reduction](http://www.theappguruz.com/blog/learn-draw-call-reduction-and-make-your-games-run-superfast)
+
+[14] [Performance Guidelines for Artists and Designers ](https://docs.unrealengine.com/en-US/Engine/Performance/Guidelines/index.html)
+
+[15] [Render Hell 2.0](https://simonschreibt.de/gat/renderhell/)
+
+[16] [Remember not to waste your memory](https://www.construct.net/en/blogs/construct-official-blog-1/remember-not-waste-memory-796)
+
+[17] [Chapter 28. Graphics Pipeline Performance](https://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch28.html)
+
+[18] [Unite 2012 - Performance Optimization Tips and Tricks for Unity](https://www.youtube.com/watch?v=jZ4LL1LlqF8&feature=youtu.be&t=1254)
