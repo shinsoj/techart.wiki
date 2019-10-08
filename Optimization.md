@@ -68,7 +68,34 @@ Filling the frame buffer with anything larger than 16 by 16 tiles have no effect
 
 Tiny triangles are also a problem because GPUs can only process and rasterize triangles at a certain rate, which is usually relatively low compared to how many pixels it can process in the same amount of time. With too many small triangles, it can’t produce pixels fast enough to keep the shader units busy, resulting in stalls and idle time – the real enemy of GPU performance. `[4]`
 
+### Culling
+[Culling explained](https://docs.cryengine.com/display/SDKDOC4/Culling+Explained) on Crytek docs.
 
+Culling is completely excluding objects from processing when they are outside the view. This is an effective way to reduce both the CPU and GPU load.
+
+When multiple meshes are merged into a single object, their individual bounding volumes must be combined into a single large volume that is big enough to enclose every mesh. This increases the likelihood that the visibility system will be able to see some part of the volume, and so will consider the entire collection visible. That means that it becomes a **draw call**, and so the vertex shader must be executed on every vertex in the object - even if very few of those vertices actually appear on the screen. This can lead to a lot of GPU time being wasted because the vertices end up not contributing anything to the final image. `[3]`
+
+
+
+### Opacity & Overdraw
+Overdraw happens when the same **pixel is drawn multiple times** (when objects are drawn on top of other).
+
+The thing that impacts the **fillrate** the most is **transparent** stuff like particles with alpha blending. Limit the amount of opacity maps you use and their impact on the scene. If your map has a lot of opacity it’s better to add a few extra cuts and reduce the opacity area than to save a few polygons.
+
+There's an [article](http://realtimecollisiondetection.net/blog/?p=91) on particle optimizations for the further reading
+
+
+
+### Lighting & Shadows
+Static lights are  the fastest, dynamic lights are more costly. Try to avoid lighting spheres or conuses to overlap each other. Reduce lights amount and cast distance as much as possible.
+
+> Bake as much lighting effects as possible. 
+
+Lights can optionally cast shadows. This gives them greater realism but has a **bigger performance cost**. Lights and realtime shadows have a big impact on performance, these effects give extra draw calls for the CPU and extra processing on the GPU. 
+
+> Disable shadow casting where possible.
+
+Soft shadows have a greater rendering overhead than hard shadows but **this only affects the GPU and does not cause much extra CPU work**. `[6]`
 
 # Memory
 System RAM is expected to hold everything. The only thing system RAM can’t do is serve as the memory for the GPU. That means the data is uploaded from system RAM to VRAM, so your graphics data will temporarily be in both places. It’s done for an optimization. The GPU access VRAM way faster than system RAM because the VRAM is on the GPU itself and the system RAM is all the way across a system bus (e.g. PCI-E). [`[1]`](https://jacksondunstan.com/articles/2068)
