@@ -227,8 +227,15 @@ Reuse assets, do modular assets that you can combine different ways to make vari
 
 
 ### Collisions
-If you have too precise collisions it can eat a lot of memory, collision that was generated from the model itself and spawned across the map, may take dozens of MB (and take really huge amount of time on CPU processing). It's preferable to make as simple collision shapes as possible (like a simple conuse for the tree trunk).
+If you have too precise collisions it can eat a lot of memory, collision that was generated from the model itself and spawned across the map, may take dozens of MB (and take really huge amount of time on CPU processing). It's preferable to make as simple collision shapes as possible.
 
+The relative costs of collision detection, from most expensive to least: 
+1. mesh
+1. convex hull
+1. sphere
+1. box
+1. plane
+1. point
 
 
 ### Audio
