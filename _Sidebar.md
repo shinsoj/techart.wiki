@@ -1,5 +1,5 @@
 * Houdini
-    * Houdini and Unreal
+    * [Houdini and Unreal](https://github.com/shinsoj/techart/wiki/Houdini-and-Unreal)
     * Intro to VEX
 * [Substance Designer](https://github.com/shinsoj/tools/wiki/Substance-Designer)
     * [Intro to functions](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions)
