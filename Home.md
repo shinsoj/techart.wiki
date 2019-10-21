@@ -1,11 +1,7 @@
-* Houdini
-* [Substance Designer](https://github.com/shinsoj/tools/wiki/Substance-Designer)
-    * [Intro to functions](https://github.com/shinsoj/tools/wiki/Substance-Designer-Functions)
-* World Machine
-    * [Realworld terrain in World Machine](https://www.artstation.com/shinsoj/blog/XaKq/realworld-terrain-in-world-machine)
-    * [Georeferencing the raster maps in Global Mapper](https://www.artstation.com/shinsoj/blog/OMjl/georeferencing-the-raster-maps-in-global-mapper)
-* Technical Information
-    * [Optimization](https://www.artstation.com/shinsoj/blog/VoZK/optimization-for-the-artists)
-    * [Albedo chart](https://www.artstation.com/shinsoj/blog/Q9j6/albedo-chart)
-* Scripts
-    * [DDS Converter](https://github.com/shinsoj/tools/wiki/DDS-Converter)
+
+[Technical Artist Job: How To Prepare, What To Expect](https://www.youtube.com/watch?v=hS3uMpMOpa0)
+[Unite Europe 2016 - The Art of Being More Technical](https://www.youtube.com/watch?v=bCx1W4DiMEs&t=)
+
+
+Math:
+[3D Math Primer for Graphics and Game Development](https://www.amazon.com/dp/1568817231/)
