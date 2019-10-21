@@ -1,4 +1,4 @@
-# Intro to asset creation fpr UE
+# Intro to asset creation for UE
 
 ## Spawn assets by spline
 
