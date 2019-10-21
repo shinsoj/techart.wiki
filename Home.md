@@ -7,3 +7,7 @@
 Math:
 
 [3D Math Primer for Graphics and Game Development](https://www.amazon.com/dp/1568817231/)
+
+OpenGL
+
+[RU](https://proglib.io/p/learn-opengl/)
