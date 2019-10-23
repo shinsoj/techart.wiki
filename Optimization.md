@@ -192,9 +192,9 @@ As we have 2 values in 1 bit, then to calculate the rest we have - `2 in the pow
 ```
 2 bpp = 2^2 = 4 colors
 4 bpp = 16 colors
-8 bpp = 256 colors
-16 bpp = 65,536 colors
-24 bpp = 16,777,216 colors  // true color
+8 bpp = 256 colors // Low Color
+16 bpp = 65,536 colors // High Color
+24 bpp = 16,777,216 colors  // True Color
 ```
 
 **RGB 24bit** gives us 8 bits per channel (R8G8B8), but there's no alpha, by adding it, we get **RGBA 32bit** (R8G8B8A8). 
@@ -210,6 +210,13 @@ For example, we have 1k texture with 16 bits per pixel:
 2097152 / 1024 = 2048 kb (converted bytes to kilobytes),
 2048 / 1024 = 2 Mb (converted kilobytes to megabytes).
 ```
+### S3 (DXT1..5 or BC1..3)
+
+* Uncompressed
+* BC1 (DXT1) only supports 1 bit alpha
+* BC2 (DXT3)
+* BC3 (DXT5) - support gradient alphas
+* BC3n - Specifically for normal maps
 
 ### MIP Maps
 MIP Maps are used for LOD. When rendering textures on models far from the camera, MIP Maps improve performance by using pre-scaled-down versions of textures. They are intended to increase rendering speed and reduce aliasing artifacts, improving image quality. 
