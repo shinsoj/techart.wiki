@@ -212,11 +212,13 @@ For example, we have 1k texture with 16 bits per pixel:
 ```
 ### S3 (DXT1..5 or BC1..3)
 
+Since DXT compression works with texels and each texel is a 4x4 block of pixels, it follows that DXT can't work with an image with a dimension smaller than 4.
+
 * Uncompressed
-* BC1 (DXT1) only supports 1 bit alpha
-* BC2 (DXT3)
-* BC3 (DXT5) - support gradient alphas
-* BC3n - Specifically for normal maps
+* BC1 (DXT1) - 4 bpp, only supports 1 bit alpha
+* BC2 (DXT3) - 8 bpp, explicit alpha
+* BC3 (DXT5) - 8 bpp, interpolated alpha (supports gradient alpha)
+* BC3n(DXT5) - 8 bpp, specifically for normal maps
 
 ### MIP Maps
 MIP Maps are used for LOD. When rendering textures on models far from the camera, MIP Maps improve performance by using pre-scaled-down versions of textures. They are intended to increase rendering speed and reduce aliasing artifacts, improving image quality. 
@@ -260,6 +262,7 @@ The relative costs of collision detection, from most expensive to least:
 9. [Optimizing the rendering of a particle system](http://realtimecollisiondetection.net/blog/?p=91)
 10. [System RAM and VRAM Explained](https://jacksondunstan.com/articles/2068)
 11. [Texture Compression](http://docs.garagegames.com/torque-3d/official/content/documentation/Artist%20Guide/Formats/TextureCompression.html)
+11. [Texture formats for 2D games, part 1](http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-1.html)
 12. [A Simple How To Guide For Graphics Optimization In Unity](http://www.theappguruz.com/blog/graphics-optimization-in-unity)
 13. [How To Make Your Games Run Superfast By Using Draw Call Reduction](http://www.theappguruz.com/blog/learn-draw-call-reduction-and-make-your-games-run-superfast)
 14. [Performance Guidelines for Artists and Designers ](https://docs.unrealengine.com/en-US/Engine/Performance/Guidelines/index.html)
