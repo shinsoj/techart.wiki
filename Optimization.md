@@ -183,7 +183,7 @@ If you're using common formats that are not designed for direct GPU access, they
 
 > Playing with your image formats only affects the download size - it does not affect memory use. 
 
-So what size a pixel actually is? It measures in  [bits per pixel](https://en.wikipedia.org/wiki/Color_depth) (bpp) and depends on how much color we store:
+So what size a pixel actually is? It measures in  [bits per pixel](https://en.wikipedia.org/wiki/Color_depth) (**bpp**) and depends on how much color we store:
 
 `1 bit per pixel = 2 colors  // either white or black`
 
@@ -197,9 +197,13 @@ As we have 2 values in 1 bit, then to calculate the rest we have - `2 in the pow
 24 bpp = 16,777,216 colors  // True Color
 ```
 
+### Color Depth
+
+> Also known as _bit depth_, is either the number of bits used to indicate the color of a single pixel, or the number of bits used for each color component of a single pixel. When referring to a _pixel_, the concept can be defined as _bits per pixel_ (**bpp**), which specifies the number of bits used. When referring to a _color component_, the concept can be defined as _bits per component_, bits per channel, bits per color (all three abbreviated **bpc**) [20]
+
 **RGB 24bit** gives us 8 bits per channel (R8G8B8), but there's no alpha, by adding it, we get **RGBA 32bit** (R8G8B8A8). 
 
-**RGB 16bit** is actually 5bits per channel (R5G6B5) with one extra bit in the green channel, where it matters most, because human eyes are better in seeing in green spectrum. **RGBA 16bit** has 4bits per channel (R4G4B4A4).
+**RGB 16bit** is actually 5 bits per channel (R5G6B5) with one extra bit in the green channel, where it matters most, because human eyes are better in seeing in green spectrum. **RGBA 16bit** has 4 bits per channel (R4G4B4A4).
 
 Calculating the actual texture storage size is simple: `width * height * bpp`
 
@@ -215,10 +219,10 @@ For example, we have 1k texture with 16 bits per pixel:
 Since DXT compression works with texels and each texel is a 4x4 block of pixels, it follows that DXT can't work with an image with a dimension smaller than 4.
 
 * Uncompressed
-* BC1 (DXT1) - 4 bpp, only supports 1 bit alpha
-* BC2 (DXT3) - 8 bpp, explicit alpha
-* BC3 (DXT5) - 8 bpp, interpolated alpha (supports gradient alpha)
-* BC3n(DXT5) - 8 bpp, specifically for normal maps
+* BC1 (DXT1) - 4 bpc, only supports 1 bit alpha
+* BC2 (DXT3) - 8 bpc, explicit alpha
+* BC3 (DXT5) - 8 bpc, interpolated alpha (supports gradient alpha)
+* BC3n(DXT5) - 8 bpc, specifically for normal maps
 
 ### MIP Maps
 MIP Maps are used for LOD. When rendering textures on models far from the camera, MIP Maps improve performance by using pre-scaled-down versions of textures. They are intended to increase rendering speed and reduce aliasing artifacts, improving image quality. 
@@ -262,7 +266,6 @@ The relative costs of collision detection, from most expensive to least:
 9. [Optimizing the rendering of a particle system](http://realtimecollisiondetection.net/blog/?p=91)
 10. [System RAM and VRAM Explained](https://jacksondunstan.com/articles/2068)
 11. [Texture Compression](http://docs.garagegames.com/torque-3d/official/content/documentation/Artist%20Guide/Formats/TextureCompression.html)
-11. [Texture formats for 2D games, part 1](http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-1.html)
 12. [A Simple How To Guide For Graphics Optimization In Unity](http://www.theappguruz.com/blog/graphics-optimization-in-unity)
 13. [How To Make Your Games Run Superfast By Using Draw Call Reduction](http://www.theappguruz.com/blog/learn-draw-call-reduction-and-make-your-games-run-superfast)
 14. [Performance Guidelines for Artists and Designers ](https://docs.unrealengine.com/en-US/Engine/Performance/Guidelines/index.html)
@@ -270,3 +273,5 @@ The relative costs of collision detection, from most expensive to least:
 16. [Remember not to waste your memory](https://www.construct.net/en/blogs/construct-official-blog-1/remember-not-waste-memory-796)
 17. [Chapter 28. Graphics Pipeline Performance](https://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch28.html)
 18. [Unite 2012 - Performance Optimization Tips and Tricks for Unity](https://www.youtube.com/watch?v=jZ4LL1LlqF8&feature=youtu.be&t=1254)
+19. [Texture formats for 2D games, part 1](http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-1.html)
+20. [Color depth](https://en.wikipedia.org/wiki/Color_depth)
