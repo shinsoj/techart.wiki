@@ -272,4 +272,5 @@ The relative costs of collision detection, from most expensive to least:
 17. [Chapter 28. Graphics Pipeline Performance](https://developer.download.nvidia.com/books/HTML/gpugems/gpugems_ch28.html)
 18. [Unite 2012 - Performance Optimization Tips and Tricks for Unity](https://www.youtube.com/watch?v=jZ4LL1LlqF8&feature=youtu.be&t=1254)
 19. [Texture formats for 2D games, part 1](http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-1.html)
+21. [] http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-3-dxt.html)
 20. [Color depth](https://en.wikipedia.org/wiki/Color_depth)
