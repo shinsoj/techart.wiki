@@ -216,7 +216,7 @@ For example, we have 1k texture with 16 bits per pixel:
 ```
 ### S3 (DXT1..5 or BC1..3)
 
-Since DXT compression works with texels and each texel is a 4x4 block of pixels, it follows that DXT can't work with an image with a dimension smaller than 4.
+DXT compression works with texels and each texel is a 4x4 block of pixels, DXT can't work with an image with a dimension smaller than 4.
 
 * Uncompressed
 * BC1 (DXT1) - 4 bpc, only supports 1 bit alpha
