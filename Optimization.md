@@ -217,10 +217,10 @@ For example, we have 1k texture with 16 bits per pixel:
 > DXT compression works with texels and each texel is a _4x4 block_ of pixels, DXT can't work with an image with a dimension smaller than 4.
 
 * Uncompressed
-* BC1 (DXT1) - RGB(5:6:5) or (4:4:4), 4 bpp compressed, no alpha or 1 bit (black or white) alpha, 8:1 compression ratio
-* BC2 (DXT2/DXT3) - RGBA(8:8:8:4), 8 bpp compressed, with 4bit alpha,  4:1 compression ratio
-* BC3 (DXT4/DXT5) - RGBA(8:8:8:4), 8 bpp compressed, with 8bit alpha,  4:1 compression ratio
-* BC3n(DXT5) - 8 bpp, specifically for normal maps
+* **BC1 (DXT1)** - RGB(5:6:5), 4 bpp, no alpha or 1 bit (black or white) alpha, 8:1 compression ratio
+* **BC2 (DXT2/DXT3)** - RGBA(8:8:8:4), 8 bpp, with 4bit alpha, 4:1 compression ratio
+* **BC3 (DXT4/DXT5)** - RGBA(8:8:8:8), 8 bpp, with 8bit alpha, 4:1 compression ratio
+* **BC3n(DXT5)** - 8 bpp, specifically for normal maps
 
 ### MIP Maps
 MIP Maps are used for LOD. When rendering textures on models far from the camera, MIP Maps improve performance by using pre-scaled-down versions of textures. They are intended to increase rendering speed and reduce aliasing artifacts, improving image quality. 
