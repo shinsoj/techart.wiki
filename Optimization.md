@@ -197,9 +197,7 @@ As we have 2 values in 1 bit, then to calculate the rest we have - `2 in the pow
 24 bpp = 16,777,216 colors  // True Color
 ```
 
-### Color Depth
-
-> Also known as _bit depth_, is either the number of bits used to indicate the color of a single pixel, or the number of bits used for each color component of a single pixel. When referring to a _pixel_, the concept can be defined as _bits per pixel_ (**bpp**), which specifies the number of bits used. When referring to a _color component_, the concept can be defined as _bits per component_, bits per channel, bits per color (all three abbreviated **bpc**) [20]
+> Color Depth, also known as _bit depth_, is either the number of bits used to indicate the color of a single pixel, or the number of bits used for each color component of a single pixel. When referring to a _pixel_, the concept can be defined as _bits per pixel_ (**bpp**), which specifies the number of bits used. When referring to a _color component_, the concept can be defined as _bits per component_, bits per channel, bits per color (all three abbreviated **bpc**) [20]
 
 **RGB 24bit** gives us 8 bits per channel (R8G8B8), but there's no alpha, by adding it, we get **RGBA 32bit** (R8G8B8A8). 
 
