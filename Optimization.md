@@ -212,14 +212,14 @@ For example, we have 1k texture with 16 bits per pixel:
 2097152 / 1024 = 2048 kb (converted bytes to kilobytes),
 2048 / 1024 = 2 Mb (converted kilobytes to megabytes).
 ```
-### S3 (DXT1..5 or BC1..3)
+### BC1..3 (DXT1..5)
 
-DXT compression works with texels and each texel is a 4x4 block of pixels, DXT can't work with an image with a dimension smaller than 4.
+> DXT compression works with texels and each texel is a _4x4 block_ of pixels, DXT can't work with an image with a dimension smaller than 4.
 
 * Uncompressed
-* BC1 (DXT1) - 4 bpp, only supports 1 bit alpha
-* BC2 (DXT3) - 8 bpp, explicit alpha
-* BC3 (DXT5) - 8 bpp, interpolated alpha (supports gradient alpha)
+* BC1 (DXT1) - RGB(5:6:5) or (4:4:4), 4 bpp compressed, no alpha or 1 bit (black or white) alpha, 8:1 compression ratio
+* BC2 (DXT2/DXT3) - RGBA(8:8:8:4), 8 bpp compressed, with 4bit alpha,  4:1 compression ratio
+* BC3 (DXT4/DXT5) - RGBA(8:8:8:4), 8 bpp compressed, with 8bit alpha,  4:1 compression ratio
 * BC3n(DXT5) - 8 bpp, specifically for normal maps
 
 ### MIP Maps
