@@ -274,3 +274,4 @@ The relative costs of collision detection, from most expensive to least:
 19. [Texture formats for 2D games, part 1](http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-1.html)
 21. [Texture formats for 2D games, part 3: DXT and PVRTC](http://joostdevblog.blogspot.com/2015/11/texture-formats-for-2d-games-part-3-dxt.html)
 20. [Color depth](https://en.wikipedia.org/wiki/Color_depth)
+20. [СОВРЕМЕННЫЕ ФОРМАТЫ СЖАТИЯ ТЕКСТУР](http://sv-journal.org/2014-1/06/ru/index.php)
