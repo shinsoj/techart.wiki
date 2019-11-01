@@ -1,6 +1,6 @@
 Here are some heightmap data resources:
 
-- [30-Meter SRTM Tile Downloader](https://dwtkns.com/srtm30m/)
+- [30-Meter SRTM Tile Downloader](https://dwtkns.com/srtm30m/) and [90m here](http://dwtkns.com/srtm/)
 - [5 Free Global DEM Data Sources – Digital Elevation Models](https://gisgeography.com/free-global-dem-data-sources/)
 
 [Which GIS software does the industry use?](https://gisgeography.com/mapping-out-gis-software-landscape/)
