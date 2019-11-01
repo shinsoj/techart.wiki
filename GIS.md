@@ -3,8 +3,6 @@ here are some good resources:
 - [30-Meter SRTM Tile Downloader](https://dwtkns.com/srtm30m/)
 - [5 Free Global DEM Data Sources – Digital Elevation Models](https://gisgeography.com/free-global-dem-data-sources/)
 
-### GIS
-
 [Which GIS software does the industry use?](https://gisgeography.com/mapping-out-gis-software-landscape/)
 
 - __QGIS__ (__free__), read the [Open Source QGIS 2.18: Guide and Review](https://gisgeography.com/open-source-qgis-review-guide/) and [The Differences Between QGIS and ArcGIS](https://gisgeography.com/qgis-arcgis-differences/)
