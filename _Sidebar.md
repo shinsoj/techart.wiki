@@ -1,4 +1,4 @@
-* Houdini
+* [Houdini](https://github.com/shinsoj/techart/wiki/Houdini-Basics)
     * [Houdini and Unreal](https://github.com/shinsoj/techart/wiki/Houdini-and-Unreal)
     * Intro to VEX
 * [Substance Designer](https://github.com/shinsoj/tools/wiki/Substance-Designer)
