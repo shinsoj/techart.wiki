@@ -7,7 +7,7 @@
 * World Machine
     * [World Machine Basics (Artstation)](https://www.artstation.com/artwork/1xgGL)
     * [Realworld terrain in World Machine](https://www.artstation.com/shinsoj/blog/XaKq/realworld-terrain-in-world-machine) (Artstation)
-* Geology and geography
+* [Geology and geography](https://github.com/shinsoj/techart/wiki/Geology-and-Geography)
     * [Georeferencing the raster maps in Global Mapper](https://www.artstation.com/shinsoj/blog/OMjl/georeferencing-the-raster-maps-in-global-mapper) (Artstation)
     * Raster maps vectorization
     * Image classification
