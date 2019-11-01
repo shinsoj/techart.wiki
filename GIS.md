@@ -1,4 +1,4 @@
-here are some good resources:
+Here are some heightmap data resources:
 
 - [30-Meter SRTM Tile Downloader](https://dwtkns.com/srtm30m/)
 - [5 Free Global DEM Data Sources – Digital Elevation Models](https://gisgeography.com/free-global-dem-data-sources/)
@@ -8,5 +8,6 @@ here are some good resources:
 - __QGIS__ (__free__), read the [Open Source QGIS 2.18: Guide and Review](https://gisgeography.com/open-source-qgis-review-guide/) and [The Differences Between QGIS and ArcGIS](https://gisgeography.com/qgis-arcgis-differences/)
 - __Global Mapper__ (__paid__)
 
-Some interesting texts:
+Some more interesting stuff:
 - [50 Satellites You Need To Know: Earth Satellite List](https://gisgeography.com/earth-satellite-list/)
+- [A Geographer's Guide to Building Game Worlds](https://www.youtube.com/watch?v=EVGonAUUQ8c) - __GDC Talk__
