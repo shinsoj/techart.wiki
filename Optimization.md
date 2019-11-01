@@ -2,7 +2,7 @@ Gathered from all over the web, attached links to the original texts.
 
 **Objective**: give the artists a knowledge on what’s going on, how they can make a big impact on a game’s performance and why some things are done one way, not the other.
 
-
+- [The Witcher 3: Optimizing Content Pipelines for Open-World Games](https://www.youtube.com/watch?v=p8CMYD_5gE8) - __GDC 2015 talk__
 
 # FPS vs MS
 ### Frames per second (FPS)
