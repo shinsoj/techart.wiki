@@ -15,4 +15,4 @@ Here are some heightmap data resources:
 
 Some more interesting stuff for curious ones:
 - [50 Satellites You Need To Know: Earth Satellite List](https://gisgeography.com/earth-satellite-list/)
-- [A Geographer's Guide to Building Game Worlds](https://www.youtube.com/watch?v=EVGonAUUQ8c) - __GDC Talk__
+- [A Geographer's Guide to Building Game Worlds](https://www.youtube.com/watch?v=EVGonAUUQ8c) - __ 2016 GDC Europe talk__
