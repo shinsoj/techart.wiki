@@ -3,6 +3,7 @@ Here are some heightmap data resources:
 - [30-Meter SRTM Tile Downloader](https://dwtkns.com/srtm30m/) and [90m here](http://dwtkns.com/srtm/)
 - [5 Free Global DEM Data Sources – Digital Elevation Models](https://gisgeography.com/free-global-dem-data-sources/)
 - Open Topography [SRTM Global 90m](http://opentopo.sdsc.edu/raster?opentopoID=OTSRTM.042013.4326.1)
+- [SRTM Data](http://srtm.csi.cgiar.org/srtmdata/)
 
 ```
 1 arc-second is approximately 30 meters per pixel
