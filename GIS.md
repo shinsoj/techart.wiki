@@ -10,10 +10,16 @@ Here are some heightmap data resources:
 3 arc-seconds is approximately 90 meters per pixel
 ```
 
-[Which GIS software does the industry use?](https://gisgeography.com/mapping-out-gis-software-landscape/)
+- [Which GIS software does the industry use?](https://gisgeography.com/mapping-out-gis-software-landscape/)
+- [13 Free GIS Software Options: Map the World in Open Source](https://gisgeography.com/free-gis-software/)
 
 - __QGIS__ (__free__), read the [Open Source QGIS 2.18: Guide and Review](https://gisgeography.com/open-source-qgis-review-guide/) and [The Differences Between QGIS and ArcGIS](https://gisgeography.com/qgis-arcgis-differences/)
 - __Global Mapper__ (__paid__)
+
+Image classification
+- [Image Classification Techniques in Remote Sensing](https://gisgeography.com/image-classification-techniques-remote-sensing/)
+- [13 Open Source Remote Sensing Software Packages (2019)](https://gisgeography.com/open-source-remote-sensing-software-packages/)
+- 
 
 Some more interesting stuff for curious ones:
 - [50 Satellites You Need To Know: Earth Satellite List](https://gisgeography.com/earth-satellite-list/)
