@@ -15,7 +15,3 @@
 * Technical Information
     * Optimization (on [Artstation](https://www.artstation.com/shinsoj/blog/VoZK/optimization-for-the-artists))
     * [Albedo chart](https://www.artstation.com/shinsoj/blog/Q9j6/albedo-chart) (Artstation)
-* Scripts
-    * [DDS Converter](https://github.com/shinsoj/tools/wiki/DDS-Converter)
-    * Batch processing
-* Shaders
