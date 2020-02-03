@@ -192,10 +192,22 @@ To visualize our vectors, RMB on Vizualizers > press on the plus (+) icon in Sce
 Matrices
 ------
 
+Matrix from N and Up vectors
+```ruby
+matrix3 matrx = ident();
+matrx = maketransform(@N,@up);
+```
+
+Quaternion from matrix:
+```ruby
+@orient = quaternion(matrx);
+```
+
 Matrix 4x4 from quaternion:
 ```
 4@myTransform = qconvert(@orient);
 ```
+
 [Read about quaternions](http://www.tokeru.com/cgwiki/index.php?title=JoyOfVex17)
 
 Links
