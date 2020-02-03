@@ -189,24 +189,14 @@ To visualize our vectors, RMB on Vizualizers > press on the plus (+) icon in Sce
 
 
 
-Terrain
+Matrices
 ------
 
-- SideFX Documentation about [Building terrain with height fields](https://www.sidefx.com/docs/houdini/model/heightfields.html).
-
-Creating Digital Assets
-------
-
-- SideFX Documentation about [Inputs](https://www.sidefx.com/docs/unreal/_inputs.html)
-
-
-### Assets by spline
-
-- SideFX Documentation about [Curves](https://www.sidefx.com/docs/unreal/_curves.html)
-
-### Road tool
-
-
+Matrix 4x4 from quaternion:
+```
+4@myTransform = qconvert(@orient);
+```
+[Read about quaternions](http://www.tokeru.com/cgwiki/index.php?title=JoyOfVex17)
 
 Links
 ------
