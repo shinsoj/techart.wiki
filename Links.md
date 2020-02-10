@@ -4,4 +4,5 @@
 * [Essential Mathematics for Games and Interactive Applications](https://www.amazon.com/Essential-Mathematics-Games-Interactive-Applications/dp/1482250926/ref=pd_rhf_dp_p_img_6?_encoding=UTF8&psc=1&refRID=9FK5QMN9GAV8W7KAJR4Y)
 * [Real-Time Rendering](https://www.amazon.com/Real-Time-Rendering-Fourth-Tomas-Akenine-M-C3-B6ller-dp-1138627003/dp/1138627003/ref=mt_hardcover?_encoding=UTF8&me=&qid=)
 * [Game Engine Architecture](https://www.amazon.com/Game-Engine-Architecture-Jason-Gregory-dp-1466560010/dp/1466560010/ref=mt_hardcover?_encoding=UTF8&me=&qid=)
+* [cgwiki](http://www.tokeru.com/cgwiki/index.php?title=HoudiniGettingStarted)
 
