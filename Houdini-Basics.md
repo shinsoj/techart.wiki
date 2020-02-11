@@ -209,6 +209,7 @@ Matrix 4x4 from quaternion:
 ```
 
 [Read about quaternions](http://www.tokeru.com/cgwiki/index.php?title=JoyOfVex17)
+[3blue1brown - What are quaternions](https://www.youtube.com/watch?v=d4EgbgTm0Bg)
 
 Links
 ------
