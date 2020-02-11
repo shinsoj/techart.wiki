@@ -208,11 +208,5 @@ Matrix 4x4 from quaternion:
 4@myTransform = qconvert(@orient);
 ```
 
-[Read about quaternions](http://www.tokeru.com/cgwiki/index.php?title=JoyOfVex17)
-[3blue1brown - What are quaternions](https://www.youtube.com/watch?v=d4EgbgTm0Bg)
-
-Links
-------
-
-
-- [Closed Spline UVs](https://www.youtube.com/watch?v=Phz3BTwFWRg)
+* [Read about quaternions](http://www.tokeru.com/cgwiki/index.php?title=JoyOfVex17)
+* [3blue1brown - What are quaternions](https://www.youtube.com/watch?v=d4EgbgTm0Bg)
