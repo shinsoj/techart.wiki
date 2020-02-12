@@ -69,46 +69,44 @@ Then go to parameter interface, choose your parameter, change Type to Color and 
 
 
 
-Vectors
+Math : Vectors
 ------
 
 - Good video on [Vectors](https://www.youtube.com/watch?v=tnDqwcNG20Y)
 
-### Some math theory
-
 Vectors do not have position, showing relative differences between things, magnitude and direction:
 
-- __Magnitude__ is the lenght of the vector.
+- __Magnitude__ is the length of the vector.
 - __Direction__ is which way the vector is pointing.
 
 3D vector is `float3` value [x, y, z]
 
 __Negating__ a vector:
 
-```c
+```
 -[x y z] = [-x -y -z]
 -[2 0 -5] = [-2 0 5]
 ```
 
 __Multiplying__ a vector by a scalar:
 
-```c
+```
 a[x y z] = [ax ay az]
 2[1 3 0] = [2 6 0]
 ```
 
 Vector __magnitude__ (length):
 
-```c
+```
 ||v|| = sqrt(square(vx) + square(vy) + square(vz))
 ```
 
-__Normalizing__ a vector:
-```c
-unit v = v / ||v|| //normalized vector = vector / magnitude
+__Normalizing__ a vector (normalized vector = vector / magnitude):
+```
+unit v = v / ||v||
 ```
 
-Vector __Dot product__:
+### Dot product
 
 ```
 a ⋅ b = [a1 a2 a3] ⋅ [b1 b2 b3] = a1b1 + a2b2 + a3b3
@@ -118,6 +116,21 @@ a ⋅ b = [a1 a2 a3] ⋅ [b1 b2 b3] = a1b1 + a2b2 + a3b3
 ```
 a ⋅ (b + c) = a ⋅ b + a ⋅ c
 ```
+
+* The result of the dot product is negative if the vectors point in a direction greater than pi/2 radians (90 degrees).
+* If the dot product is zero the two vectors are orthogonal (perpendicular)
+* If the vectors are unit length and the result of the dot product is 1, the vectors are equal.
+
+With the dot product you can find the __angle between two vectors__:
+```
+
+```
+
+__Back-face detection__ is simply the dot product of the surface normal against incoming light:
+```
+N ⋅ L = (N.x ⋅ L.x) + (N.y ⋅ L.y) + (N.z ⋅ L.z)
+```
+
 
 Vector __Cross Product__:
 
