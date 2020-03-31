@@ -23,8 +23,8 @@ Fit the view - **F**.
 
 Toggle texture repetition in _2d View_ - **Space**
 
-## Information types
-There are two types of information you work with - **color and grayscale**, so there are different nodes for manipulations with color and grayscale.
+## Data types
+There are two types of data you work with - **color and grayscale**, so there are different nodes for manipulations with color and grayscale.
 
 There are three types of inputs - color (orange), grayscale (gray) and the one that takes either of them (half gray, half orange input).
 
